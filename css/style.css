@@ -172,7 +172,7 @@ main {
   padding: 0 clamp(1.25rem, 5vw, 2rem);
 }
 section {
-  padding: 2.5rem 0 1rem; /* was: 5.5rem 0 1rem */
+  padding: 5.5rem 0 1rem;
 }
 h1,
 h2 {
@@ -317,8 +317,7 @@ h3 {
 }
 
 .hero-art {
-  position: relative;
-  max-width: 400px;
+  max-width: 380px;
   width: 100%;
   justify-self: center;
   animation: rise 0.8s var(--ease) 0.3s both;
@@ -373,8 +372,8 @@ h3 {
   background: #dff0e5;
   color: #2f6b45;
   opacity: 0;
-  animation: pass 4s both;
-  animation-delay: calc(var(--i) * 0.9s);
+  animation: pass 9s both;
+  animation-delay: calc(var(--i) * 1.6s);
 }
 .st {
   position: relative;
@@ -396,18 +395,19 @@ h3 {
   border-radius: 50%;
   animation:
     spin 0.7s linear 13,
-    spinvis 4s both;
-  animation-delay: 0s, calc(var(--i) * 0.9s);
+    spinvis 9s both;
+  animation-delay: 0s, calc(var(--i) * 1.6s);
 }
 li .spin {
-  animation-delay: 0s, calc(var(--i) * 0.9s);
+  animation-delay: 0s, calc(var(--i) * 1.6s);
 }
-#formStatus.ok {
-  color: #1e5c3a;
-  background: #e6f4ec;
-  border: 1px solid var(--green);
-  border-radius: 8px; /* 0 for sharp corners */
-  padding: 0.75rem 1rem;
+.ok {
+  color: #fff;
+  background: var(--green);
+  border-radius: 50%;
+  font-size: 0.8rem;
+  animation: pass 9s both;
+  animation-delay: calc(var(--i) * 1.6s);
 }
 .tc-bar {
   height: 6px;
@@ -421,7 +421,7 @@ li .spin {
   height: 100%;
   background: var(--green);
   border-radius: inherit;
-  animation: fill 4.4s both;
+  animation: fill 9s both;
 }
 /* Plays once on load; replays (loops) only while the card is hovered */
 .testcard:hover li b,
@@ -580,15 +580,15 @@ li .spin {
   background: var(--surface);
   border: 1px solid var(--line);
 }
-.skill-group:nth-child(3n + 1) {
+.skill-group:nth-child(1) {
   background: var(--sky);
   border-color: transparent;
 }
-.skill-group:nth-child(3n + 2) {
+.skill-group:nth-child(2) {
   background: var(--sun);
   border-color: transparent;
 }
-.skill-group:nth-child(3n) {
+.skill-group:nth-child(3) {
   background: var(--blush);
   border-color: transparent;
 }
@@ -942,12 +942,8 @@ button.pulse {
     width: 100%;
   }
   .hero {
-    padding-top: clamp(2.5rem, 8vh, 5rem);
-    min-height: 0; /* was: calc(100svh - var(--header-h) - 2rem) */
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 2rem;
-    align-items: center;
+    grid-template-columns: 1fr;
+    min-height: 0;
   }
   .hero-art {
     max-width: none;
@@ -978,145 +974,10 @@ button.pulse {
     transition-duration: 0.01s !important;
   }
   .testcard li b,
-  .st .ok,
-  .t-done {
+  .st .ok {
     opacity: 1;
-  }
-  .t-run {
-    display: none;
   }
   .tc-bar i {
     width: 100%;
-  }
-}
-
-.portrait {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 0%;
-  border-radius: 24px;
-  box-shadow: 0 24px 50px -28px rgba(15, 31, 61, 0.45);
-}
-@media (max-width: 720px) {
-  .hero {
-    grid-template-columns: 1fr;
-    padding-bottom: 2rem;
-  }
-  .hero-art {
-    max-width: 280px;
-    margin-left: 2rem;
-  }
-}
-
-/* Skills: wide test-run strip, four checks in a row, ends on "All checks passed" */
-.tc-slot {
-  max-width: none;
-}
-.tc-slot .testcard ul {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-.tc-slot .testcard li {
-  padding: 0 1.25rem;
-  border-top: 0;
-  border-left: 1px solid var(--line);
-}
-.tc-slot .testcard li:first-child {
-  border-left: 0;
-  padding-left: 0;
-}
-.tc-txt {
-  display: grid;
-}
-.tc-txt > span {
-  grid-area: 1 / 1;
-}
-.t-run {
-  animation: tcOut 4.4s both;
-}
-.t-done {
-  opacity: 0;
-  animation: tcIn 4.4s both;
-}
-@keyframes tcOut {
-  0%,
-  80% {
-    opacity: 1;
-  }
-  85%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes tcIn {
-  0%,
-  80% {
-    opacity: 0;
-  }
-  85%,
-  100% {
-    opacity: 1;
-  }
-}
-.tc-slot .testcard li {
-  white-space: nowrap;
-}
-@media (max-width: 1000px) {
-  .tc-slot .testcard ul {
-    grid-template-columns: 1fr 1fr;
-  }
-  .tc-slot .testcard li:nth-child(odd) {
-    border-left: 0;
-    padding-left: 0;
-  }
-  .tc-slot .testcard li:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-  }
-}
-@media (max-width: 560px) {
-  .tc-slot .testcard ul {
-    grid-template-columns: 1fr;
-  }
-  .tc-slot .testcard li {
-    padding: 0;
-    border-left: 0;
-  }
-  .tc-slot .testcard li:nth-child(n + 2) {
-    border-top: 1px solid var(--line);
-  }
-}
-
-/* Skills test card waits until scrolled into view */
-.testcard.tc-wait:not(.tc-go) *,
-.testcard.tc-wait:not(.tc-go) *::before {
-  animation-play-state: paused;
-}
-.tc-slot {
-  margin-top: 1rem;
-}
-/* Center the menu on desktop */
-/* Center the menu on desktop */
-@media (min-width: 721px) {
-  .site-header {
-    display: grid;
-    grid-template-columns: 2fr auto 2fr;
-    align-items: center;
-  }
-  .brand {
-    grid-column: 1;
-    justify-self: start;
-  }
-  .nav {
-    grid-column: 2;
-  }
-}
-
-/* Phone showing the desktop layout */
-@media (min-width: 721px) and (orientation: portrait) {
-  .hero {
-    min-height: 0;
   }
 }
