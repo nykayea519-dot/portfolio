@@ -1,7 +1,7 @@
 // ---- Your content lives here. Edit it, save, and redeploy. ----
 const PROFILE = {
   name: "Yea Nyka",
-  title: "QA Tester",
+  title: "Business Analyst-QA",
   summary:
     "IT graduate with hands-on internship experience in system testing, quality checking, and technical documentation. Detail-oriented, with strong analytical thinking and clear communication in English and Khmer.",
   email: "nyka@gmail.com",
@@ -20,7 +20,11 @@ const PROFILE = {
         "Test documentation & reporting",
       ],
     },
-    { title: "Tools", items: ["Word", "Excel", "PowerPoint"] },
+    { title: "Tools", items: ["Word", "Excel", "PowerPoint", "Postman"] },
+    {
+      title: "Technical",
+      items: ["HTML", "CSS", "JavaScript", "Java", "Csharp"],
+    },
     {
       title: "Working style",
       items: [
@@ -30,7 +34,21 @@ const PROFILE = {
         "Time management",
       ],
     },
+    {
+      title: "Analysis & documentation",
+      items: [
+        "Requirements gathering",
+        "Test case writing",
+        "Defect reporting",
+        "Project status reports",
+      ],
+    },
+    {
+      title: "Tracking & collaboration",
+      items: ["Jira", "Trello", "Google Sheets", "Microsoft Teams"],
+    },
   ],
+
   education: [
     {
       school: "Royal University of Phnom Penh",
@@ -44,7 +62,12 @@ const PROFILE = {
     },
     {
       school: "CAM-ASEAN English Language Institute",
-      program: "General English Course, GEP 14",
+      program: "General English",
+      period: "2025 – 2026",
+    },
+    {
+      school: "ETECT",
+      program: "Web Development",
       period: "2025 – 2026",
     },
   ],
@@ -59,6 +82,9 @@ const PROFILE = {
         "Performed functional, regression, and UAT testing across project features.",
         "Gathered requirements from business users and turned them into project documentation.",
         "Managed project tasks and prepared status and process documents.",
+        "Supported users during UAT by explaining features, collecting feedback and following up on reported issues.",
+        "Coordinated between business users and developers to clarify expected behavior and prioritize fixes.",
+        "Prepared user guides and supported release readiness checks.",
       ],
     },
     {
@@ -69,6 +95,10 @@ const PROFILE = {
         "Supported recruitment and employee documentation, keeping records accurate and complete.",
         "Organized files and office documents with strong attention to detail.",
         "Assisted the HR team with daily administrative tasks across multiple deadlines.",
+        "Screened job applications and helped schedule interviews with candidates.",
+        "Assisted with onboarding new employees, including preparing forms and collecting required documents.",
+        "Updated employee records and attendance data while maintaining confidentiality.",
+        "Supported the HR team in organizing staff training sessions, including scheduling, preparing materials and tracking attendance.",
       ],
     },
   ],
@@ -76,23 +106,30 @@ const PROFILE = {
     {
       name: "Product Management System",
       description:
-        "School web project covering product records, search, and updates.",
+        "School web project for managing product records, with features to add, view, update, delete and search products. Designed to keep product information organized and easy to find.",
     },
     {
       name: "Learning Management System",
-      description: "School web project for courses, learners, and content.",
+      description:
+        "School web project for preparing and organizing courses so students can learn on their own, at their own pace, with easy access to lessons and learning materials.",
     },
   ],
 };
 
 // Contact form: create a free form at https://formspree.io and paste its URL here
 // (looks like "https://formspree.io/f/abcdwxyz"). While empty, the form opens the visitor's email app instead.
-const FORM_ENDPOINT = "";
+const WEB3FORMS_KEY = "f1e6924e-f45f-47e1-b235-a505bc7027bf";
 
 const ICONS = {
   Word: "img/docx.svg",
   Excel: "img/xlsx.svg",
   PowerPoint: "img/pptx.svg",
+  HTML: "img/html.svg",
+  CSS: "img/css.svg",
+  JavaScript: "img/js.svg",
+  Java: "img/java.svg",
+  Postman: "img/postman.svg",
+  Csharp: "img/csharp.svg",
 };
 const $ = (id) => document.getElementById(id);
 
@@ -236,16 +273,21 @@ $("contactForm").addEventListener("submit", async (e) => {
       throw new Error("Enter a valid email address.");
     if (msg.length > 2000)
       throw new Error("Keep your message under 2000 characters.");
-    if (FORM_ENDPOINT) {
-      const res = await fetch(FORM_ENDPOINT, {
+    if (WEB3FORMS_KEY) {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           Accept: "application/json",
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(body),
+        body: JSON.stringify({
+          ...body,
+          access_key: WEB3FORMS_KEY,
+          subject: "Portfolio message from " + body.name,
+        }),
       });
-      if (!res.ok)
+      const result = await res.json();
+      if (!result.success)
         throw new Error(
           "Could not send your message. Email me at " + PROFILE.email + ".",
         );
@@ -254,7 +296,7 @@ $("contactForm").addEventListener("submit", async (e) => {
       window.location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent("Portfolio message from " + body.name)}&body=${encodeURIComponent(text)}`;
     }
     status.className = "ok";
-    status.textContent = FORM_ENDPOINT
+    status.textContent = WEB3FORMS_KEY
       ? "Message sent. Thank you!"
       : "Opening your email app…";
     f.reset();
@@ -291,3 +333,19 @@ document.addEventListener(
 $("year").textContent = new Date().getFullYear();
 loadProfile();
 watchSections();
+
+// Test card in Skills plays once when scrolled into view
+(function () {
+  const card = document.querySelector(".testcard");
+  if (!card) return;
+  const io = new IntersectionObserver(
+    ([en]) => {
+      if (en.isIntersecting) {
+        card.classList.add("tc-go");
+        io.disconnect();
+      }
+    },
+    { threshold: 0.6 },
+  );
+  io.observe(card);
+})();
