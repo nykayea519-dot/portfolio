@@ -1098,6 +1098,7 @@ button.pulse {
   margin-top: 1rem;
 }
 /* Center the menu on desktop */
+/* Center the menu on desktop */
 @media (min-width: 721px) {
   .site-header {
     display: grid;
@@ -1110,5 +1111,12 @@ button.pulse {
   }
   .nav {
     grid-column: 2;
+  }
+}
+
+/* Phone showing the desktop layout */
+@media (min-width: 721px) and (orientation: portrait) {
+  .hero {
+    min-height: 0;
   }
 }
